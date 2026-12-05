@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
 import HomePage from './pages/HomePage.jsx';
@@ -224,6 +224,10 @@ export default function App() {
               {/* Dynamic Subfolder Fallback Routes for Language Homepages */}
               <Route path="/:lang" element={<DynamicLocalizedRoute />} />
               <Route path="/:lang/" element={<DynamicLocalizedRoute />} />
+
+              {/* Redirect removed localized sub-pages (e.g. /es/baby-age-calculator) to Home */}
+              <Route path="/:lang/:slug" element={<Navigate to="/" replace />} />
+              <Route path="/:lang/:slug/" element={<Navigate to="/" replace />} />
 
               {/* 404 Catch-All Route */}
               <Route path="*" element={<NotFoundPage />} />
