@@ -23,6 +23,7 @@ import PrivacyPolicyPage from './pages/utilities/PrivacyPolicyPage.jsx';
 import TermsPage from './pages/utilities/TermsPage.jsx';
 import DisclaimerPage from './pages/utilities/DisclaimerPage.jsx';
 import HowItWorksPage from './pages/utilities/HowItWorksPage.jsx';
+import SitemapPage from './pages/utilities/SitemapPage.jsx';
 import CanonicalManager from './components/CanonicalManager.jsx';
 import { LanguageProvider } from './i18n/LanguageContext.jsx';
 import { PAGE_MAP, resolvePageId } from './i18n/routeMap.js';
@@ -150,6 +151,8 @@ export default function App() {
               <Route path="/disclaimer/" element={<DisclaimerPage />} />
               <Route path="/how-it-works" element={<HowItWorksPage />} />
               <Route path="/how-it-works/" element={<HowItWorksPage />} />
+              <Route path="/sitemap" element={<SitemapPage />} />
+              <Route path="/sitemap/" element={<SitemapPage />} />
 
               {/* Dedicated Language Age Calculator Pages (32 Global Regions) */}
               <Route path="/es" element={<SpanishAgeCalculatorPage />} />
