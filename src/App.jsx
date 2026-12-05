@@ -27,6 +27,42 @@ import CanonicalManager from './components/CanonicalManager.jsx';
 import { LanguageProvider } from './i18n/LanguageContext.jsx';
 import { PAGE_MAP, resolvePageId } from './i18n/routeMap.js';
 
+// Dedicated Language Pages (32 Global Regions with Native Keywords)
+import {
+  SpanishAgeCalculatorPage,
+  PortugueseAgeCalculatorPage,
+  GermanAgeCalculatorPage,
+  FrenchAgeCalculatorPage,
+  ItalianAgeCalculatorPage,
+  RussianAgeCalculatorPage,
+  TurkishAgeCalculatorPage,
+  IndonesianAgeCalculatorPage,
+  JapaneseAgeCalculatorPage,
+  KoreanAgeCalculatorPage,
+  DutchAgeCalculatorPage,
+  PolishAgeCalculatorPage,
+  ArabicAgeCalculatorPage,
+  VietnameseAgeCalculatorPage,
+  ThaiAgeCalculatorPage,
+  HindiAgeCalculatorPage,
+  UrduAgeCalculatorPage,
+  BengaliAgeCalculatorPage,
+  FilipinoAgeCalculatorPage,
+  MalayAgeCalculatorPage,
+  ChineseSimpAgeCalculatorPage,
+  ChineseTradAgeCalculatorPage,
+  SwedishAgeCalculatorPage,
+  NorwegianAgeCalculatorPage,
+  DanishAgeCalculatorPage,
+  FinnishAgeCalculatorPage,
+  CzechAgeCalculatorPage,
+  RomanianAgeCalculatorPage,
+  GreekAgeCalculatorPage,
+  HebrewAgeCalculatorPage,
+  UkrainianAgeCalculatorPage,
+  HungarianAgeCalculatorPage
+} from './pages/languages';
+
 // Component mapping table by canonical page ID
 const COMPONENT_BY_ID = {
   home: HomePage,
@@ -64,18 +100,6 @@ function DynamicLocalizedRoute() {
 }
 
 export default function App() {
-  // Collect all distinct localized paths from PAGE_MAP
-  const localizedRoutes = [];
-  for (const [pageId, pageData] of Object.entries(PAGE_MAP)) {
-    const Component = COMPONENT_BY_ID[pageId] || HomePage;
-    for (const [langKey, slug] of Object.entries(pageData.slugs)) {
-      if (langKey !== 'en' && slug) {
-        localizedRoutes.push({ path: slug, element: <Component /> });
-        localizedRoutes.push({ path: `${slug}/`, element: <Component /> });
-      }
-    }
-  }
-
   return (
     <Router>
       <LanguageProvider>
@@ -127,16 +151,75 @@ export default function App() {
               <Route path="/how-it-works" element={<HowItWorksPage />} />
               <Route path="/how-it-works/" element={<HowItWorksPage />} />
 
-              {/* Explicit Localized Routes for Tier 1 Languages */}
-              {localizedRoutes.map((route, idx) => (
-                <Route key={idx} path={route.path} element={route.element} />
-              ))}
+              {/* Dedicated Language Age Calculator Pages (32 Global Regions) */}
+              <Route path="/es" element={<SpanishAgeCalculatorPage />} />
+              <Route path="/es/" element={<SpanishAgeCalculatorPage />} />
+              <Route path="/pt-br" element={<PortugueseAgeCalculatorPage />} />
+              <Route path="/pt-br/" element={<PortugueseAgeCalculatorPage />} />
+              <Route path="/de" element={<GermanAgeCalculatorPage />} />
+              <Route path="/de/" element={<GermanAgeCalculatorPage />} />
+              <Route path="/fr" element={<FrenchAgeCalculatorPage />} />
+              <Route path="/fr/" element={<FrenchAgeCalculatorPage />} />
+              <Route path="/it" element={<ItalianAgeCalculatorPage />} />
+              <Route path="/it/" element={<ItalianAgeCalculatorPage />} />
+              <Route path="/ru" element={<RussianAgeCalculatorPage />} />
+              <Route path="/ru/" element={<RussianAgeCalculatorPage />} />
+              <Route path="/tr" element={<TurkishAgeCalculatorPage />} />
+              <Route path="/tr/" element={<TurkishAgeCalculatorPage />} />
+              <Route path="/id" element={<IndonesianAgeCalculatorPage />} />
+              <Route path="/id/" element={<IndonesianAgeCalculatorPage />} />
+              <Route path="/ja" element={<JapaneseAgeCalculatorPage />} />
+              <Route path="/ja/" element={<JapaneseAgeCalculatorPage />} />
+              <Route path="/ko" element={<KoreanAgeCalculatorPage />} />
+              <Route path="/ko/" element={<KoreanAgeCalculatorPage />} />
+              <Route path="/nl" element={<DutchAgeCalculatorPage />} />
+              <Route path="/nl/" element={<DutchAgeCalculatorPage />} />
+              <Route path="/pl" element={<PolishAgeCalculatorPage />} />
+              <Route path="/pl/" element={<PolishAgeCalculatorPage />} />
+              <Route path="/ar" element={<ArabicAgeCalculatorPage />} />
+              <Route path="/ar/" element={<ArabicAgeCalculatorPage />} />
+              <Route path="/vi" element={<VietnameseAgeCalculatorPage />} />
+              <Route path="/vi/" element={<VietnameseAgeCalculatorPage />} />
+              <Route path="/th" element={<ThaiAgeCalculatorPage />} />
+              <Route path="/th/" element={<ThaiAgeCalculatorPage />} />
+              <Route path="/hi" element={<HindiAgeCalculatorPage />} />
+              <Route path="/hi/" element={<HindiAgeCalculatorPage />} />
+              <Route path="/ur" element={<UrduAgeCalculatorPage />} />
+              <Route path="/ur/" element={<UrduAgeCalculatorPage />} />
+              <Route path="/bn" element={<BengaliAgeCalculatorPage />} />
+              <Route path="/bn/" element={<BengaliAgeCalculatorPage />} />
+              <Route path="/fil" element={<FilipinoAgeCalculatorPage />} />
+              <Route path="/fil/" element={<FilipinoAgeCalculatorPage />} />
+              <Route path="/ms" element={<MalayAgeCalculatorPage />} />
+              <Route path="/ms/" element={<MalayAgeCalculatorPage />} />
+              <Route path="/zh-cn" element={<ChineseSimpAgeCalculatorPage />} />
+              <Route path="/zh-cn/" element={<ChineseSimpAgeCalculatorPage />} />
+              <Route path="/zh-tw" element={<ChineseTradAgeCalculatorPage />} />
+              <Route path="/zh-tw/" element={<ChineseTradAgeCalculatorPage />} />
+              <Route path="/sv" element={<SwedishAgeCalculatorPage />} />
+              <Route path="/sv/" element={<SwedishAgeCalculatorPage />} />
+              <Route path="/no" element={<NorwegianAgeCalculatorPage />} />
+              <Route path="/no/" element={<NorwegianAgeCalculatorPage />} />
+              <Route path="/da" element={<DanishAgeCalculatorPage />} />
+              <Route path="/da/" element={<DanishAgeCalculatorPage />} />
+              <Route path="/fi" element={<FinnishAgeCalculatorPage />} />
+              <Route path="/fi/" element={<FinnishAgeCalculatorPage />} />
+              <Route path="/cs" element={<CzechAgeCalculatorPage />} />
+              <Route path="/cs/" element={<CzechAgeCalculatorPage />} />
+              <Route path="/ro" element={<RomanianAgeCalculatorPage />} />
+              <Route path="/ro/" element={<RomanianAgeCalculatorPage />} />
+              <Route path="/el" element={<GreekAgeCalculatorPage />} />
+              <Route path="/el/" element={<GreekAgeCalculatorPage />} />
+              <Route path="/he" element={<HebrewAgeCalculatorPage />} />
+              <Route path="/he/" element={<HebrewAgeCalculatorPage />} />
+              <Route path="/uk" element={<UkrainianAgeCalculatorPage />} />
+              <Route path="/uk/" element={<UkrainianAgeCalculatorPage />} />
+              <Route path="/hu" element={<HungarianAgeCalculatorPage />} />
+              <Route path="/hu/" element={<HungarianAgeCalculatorPage />} />
 
-              {/* Dynamic Subfolder Fallback Routes for Tier 1 Languages */}
+              {/* Dynamic Subfolder Fallback Routes for Language Homepages */}
               <Route path="/:lang" element={<DynamicLocalizedRoute />} />
               <Route path="/:lang/" element={<DynamicLocalizedRoute />} />
-              <Route path="/:lang/:slug" element={<DynamicLocalizedRoute />} />
-              <Route path="/:lang/:slug/" element={<DynamicLocalizedRoute />} />
             </Routes>
           </main>
           <Footer />
