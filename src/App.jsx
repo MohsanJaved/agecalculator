@@ -24,6 +24,7 @@ import TermsPage from './pages/utilities/TermsPage.jsx';
 import DisclaimerPage from './pages/utilities/DisclaimerPage.jsx';
 import HowItWorksPage from './pages/utilities/HowItWorksPage.jsx';
 import SitemapPage from './pages/utilities/SitemapPage.jsx';
+import NotFoundPage from './pages/utilities/NotFoundPage.jsx';
 import CanonicalManager from './components/CanonicalManager.jsx';
 import { LanguageProvider } from './i18n/LanguageContext.jsx';
 import { PAGE_MAP, resolvePageId } from './i18n/routeMap.js';
@@ -223,6 +224,9 @@ export default function App() {
               {/* Dynamic Subfolder Fallback Routes for Language Homepages */}
               <Route path="/:lang" element={<DynamicLocalizedRoute />} />
               <Route path="/:lang/" element={<DynamicLocalizedRoute />} />
+
+              {/* 404 Catch-All Route */}
+              <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </main>
           <Footer />
