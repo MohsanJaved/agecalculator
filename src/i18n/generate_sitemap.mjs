@@ -14,6 +14,64 @@ const routeMapPath = path.resolve(__dirname, './routeMap.js');
 const { LANGUAGES } = await import(`file://${configPath}`);
 const { PAGE_MAP } = await import(`file://${routeMapPath}`);
 
+const todayDate = new Date().toISOString().split('T')[0];
+
+function getPageLastMod(pageId, langKey) {
+  try {
+    if (pageId === 'home' && langKey !== 'en') {
+      const langFileMap = {
+        es: 'SpanishAgeCalculatorPage.jsx',
+        'pt-br': 'PortugueseAgeCalculatorPage.jsx',
+        de: 'GermanAgeCalculatorPage.jsx',
+        fr: 'FrenchAgeCalculatorPage.jsx',
+        it: 'ItalianAgeCalculatorPage.jsx',
+        ru: 'RussianAgeCalculatorPage.jsx',
+        tr: 'TurkishAgeCalculatorPage.jsx',
+        id: 'IndonesianAgeCalculatorPage.jsx',
+        ja: 'JapaneseAgeCalculatorPage.jsx',
+        ko: 'KoreanAgeCalculatorPage.jsx',
+        nl: 'DutchAgeCalculatorPage.jsx',
+        pl: 'PolishAgeCalculatorPage.jsx',
+        ar: 'ArabicAgeCalculatorPage.jsx',
+        vi: 'VietnameseAgeCalculatorPage.jsx',
+        th: 'ThaiAgeCalculatorPage.jsx',
+        hi: 'HindiAgeCalculatorPage.jsx',
+        ur: 'UrduAgeCalculatorPage.jsx',
+        bn: 'BengaliAgeCalculatorPage.jsx',
+        fil: 'FilipinoAgeCalculatorPage.jsx',
+        ms: 'MalayAgeCalculatorPage.jsx',
+        'zh-cn': 'ChineseSimpAgeCalculatorPage.jsx',
+        'zh-tw': 'ChineseTradAgeCalculatorPage.jsx',
+        sv: 'SwedishAgeCalculatorPage.jsx',
+        no: 'NorwegianAgeCalculatorPage.jsx',
+        da: 'DanishAgeCalculatorPage.jsx',
+        fi: 'FinnishAgeCalculatorPage.jsx',
+        cs: 'CzechAgeCalculatorPage.jsx',
+        ro: 'RomanianAgeCalculatorPage.jsx',
+        el: 'GreekAgeCalculatorPage.jsx',
+        he: 'HebrewAgeCalculatorPage.jsx',
+        uk: 'UkrainianAgeCalculatorPage.jsx',
+        hu: 'HungarianAgeCalculatorPage.jsx',
+      };
+      const file = langFileMap[langKey];
+      if (file) {
+        const p = path.resolve(__dirname, '../pages/languages', file);
+        if (fs.existsSync(p)) return fs.statSync(p).mtime.toISOString().split('T')[0];
+      }
+    }
+    const compName = PAGE_MAP[pageId]?.component;
+    if (compName) {
+      const p1 = path.resolve(__dirname, '../pages', `${compName}.jsx`);
+      const p2 = path.resolve(__dirname, '../pages/utilities', `${compName}.jsx`);
+      if (fs.existsSync(p1)) return fs.statSync(p1).mtime.toISOString().split('T')[0];
+      if (fs.existsSync(p2)) return fs.statSync(p2).mtime.toISOString().split('T')[0];
+    }
+  } catch {
+    // fallback
+  }
+  return todayDate;
+}
+
 let xml = `<?xml version="1.0" encoding="UTF-8"?>\n`;
 xml += `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n`;
 xml += `        xmlns:xhtml="http://www.w3.org/1999/xhtml">\n\n`;
@@ -49,7 +107,7 @@ for (const [pageId, pageData] of Object.entries(PAGE_MAP)) {
     for (const alt of hreflangCluster) {
       xml += `    <xhtml:link rel="alternate" hreflang="${alt.hreflang}" href="${alt.href}" />\n`;
     }
-    xml += `    <lastmod>2026-10-27</lastmod>\n`;
+    xml += `    <lastmod>${getPageLastMod(pageId, langKey)}</lastmod>\n`;
     xml += `    <changefreq>${pageId === 'home' ? 'daily' : 'weekly'}</changefreq>\n`;
     xml += `    <priority>${priority}</priority>\n`;
     xml += `  </url>\n`;

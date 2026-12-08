@@ -287,6 +287,17 @@ export const PAGE_MAP = {
   }
 };
 
+// Populate all 27 fallback languages for every non-home page so all 693 URLs
+// are first-class citizens in PAGE_MAP, sitemap.xml, hreflang, and prerender.
+for (const [pageId, pageData] of Object.entries(PAGE_MAP)) {
+  if (pageId === 'home') continue;
+  for (const langKey of Object.keys(LANGUAGES)) {
+    if (!pageData.slugs[langKey]) {
+      pageData.slugs[langKey] = `/${langKey}/${pageId}`;
+    }
+  }
+}
+
 /**
  * Normalizes a pathname: removes trailing slash (except root) and trims whitespace.
  */

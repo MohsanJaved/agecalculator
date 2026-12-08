@@ -1,4 +1,86 @@
 {
+  "redirects": [
+    { "source": "/de/age-in-years", "destination": "/de/alter-in-jahren", "permanent": true },
+    { "source": "/de/age-in-months", "destination": "/de/alter-in-monaten", "permanent": true },
+    { "source": "/de/age-in-weeks", "destination": "/de/alter-in-wochen", "permanent": true },
+    { "source": "/de/age-in-days", "destination": "/de/alter-in-tagen", "permanent": true },
+    { "source": "/de/age-on-specific-date", "destination": "/de/alter-an-bestimmtem-datum", "permanent": true },
+    { "source": "/de/baby-age-calculator", "destination": "/de/baby-altersrechner", "permanent": true },
+    { "source": "/de/birthday-calculator", "destination": "/de/geburtstagsrechner", "permanent": true },
+    { "source": "/de/date-calculator", "destination": "/de/datumsrechner", "permanent": true },
+    { "source": "/de/legal-age-calculator", "destination": "/de/volljaehrigkeitsrechner", "permanent": true },
+    { "source": "/de/school-age-calculator", "destination": "/de/schulaltersrechner", "permanent": true },
+    { "source": "/es/age-in-years", "destination": "/es/edad-en-anos", "permanent": true },
+    { "source": "/es/age-in-months", "destination": "/es/edad-en-meses", "permanent": true },
+    { "source": "/es/age-in-weeks", "destination": "/es/edad-en-semanas", "permanent": true },
+    { "source": "/es/age-in-days", "destination": "/es/edad-en-dias", "permanent": true },
+    { "source": "/es/age-on-specific-date", "destination": "/es/edad-en-fecha-especifica", "permanent": true },
+    { "source": "/es/baby-age-calculator", "destination": "/es/calculadora-edad-bebe", "permanent": true },
+    { "source": "/es/birthday-calculator", "destination": "/es/calculadora-de-cumpleanos", "permanent": true },
+    { "source": "/es/date-calculator", "destination": "/es/calculadora-de-fechas", "permanent": true },
+    { "source": "/es/legal-age-calculator", "destination": "/es/calculadora-mayoria-de-edad", "permanent": true },
+    { "source": "/es/school-age-calculator", "destination": "/es/calculadora-edad-escolar", "permanent": true },
+    { "source": "/fr/age-in-years", "destination": "/fr/age-en-annees", "permanent": true },
+    { "source": "/fr/age-in-months", "destination": "/fr/age-en-mois", "permanent": true },
+    { "source": "/fr/age-in-weeks", "destination": "/fr/age-en-semaines", "permanent": true },
+    { "source": "/fr/age-in-days", "destination": "/fr/age-en-jours", "permanent": true },
+    { "source": "/fr/age-on-specific-date", "destination": "/fr/age-a-une-date-specifique", "permanent": true },
+    { "source": "/fr/baby-age-calculator", "destination": "/fr/calculateur-age-bebe", "permanent": true },
+    { "source": "/fr/birthday-calculator", "destination": "/fr/calculateur-anniversaire", "permanent": true },
+    { "source": "/fr/date-calculator", "destination": "/fr/calculateur-de-date", "permanent": true },
+    { "source": "/fr/legal-age-calculator", "destination": "/fr/calculateur-majorite-legale", "permanent": true },
+    { "source": "/fr/school-age-calculator", "destination": "/fr/calculateur-age-scolaire", "permanent": true },
+    { "source": "/it/age-in-years", "destination": "/it/eta-in-anni", "permanent": true },
+    { "source": "/it/age-in-months", "destination": "/it/eta-in-mesi", "permanent": true },
+    { "source": "/it/age-in-weeks", "destination": "/it/eta-in-settimane", "permanent": true },
+    { "source": "/it/age-in-days", "destination": "/it/eta-in-giorni", "permanent": true },
+    { "source": "/it/age-on-specific-date", "destination": "/it/eta-a-una-data-specifica", "permanent": true },
+    { "source": "/it/baby-age-calculator", "destination": "/it/calcolatore-eta-neonato", "permanent": true },
+    { "source": "/it/birthday-calculator", "destination": "/it/calcolatore-compleanno", "permanent": true },
+    { "source": "/it/date-calculator", "destination": "/it/calcolatore-date", "permanent": true },
+    { "source": "/it/legal-age-calculator", "destination": "/it/calcolatore-maggiore-eta", "permanent": true },
+    { "source": "/it/school-age-calculator", "destination": "/it/calcolatore-eta-scolare", "permanent": true },
+    { "source": "/pt-br/age-in-years", "destination": "/pt-br/idade-em-anos", "permanent": true },
+    { "source": "/pt-br/age-in-months", "destination": "/pt-br/idade-em-meses", "permanent": true },
+    { "source": "/pt-br/age-in-weeks", "destination": "/pt-br/idade-em-semanas", "permanent": true },
+    { "source": "/pt-br/age-in-days", "destination": "/pt-br/idade-em-dias", "permanent": true },
+    { "source": "/pt-br/age-on-specific-date", "destination": "/pt-br/idade-em-data-especifica", "permanent": true },
+    { "source": "/pt-br/baby-age-calculator", "destination": "/pt-br/calculadora-idade-bebe", "permanent": true },
+    { "source": "/pt-br/birthday-calculator", "destination": "/pt-br/calculadora-de-aniversario", "permanent": true },
+    { "source": "/pt-br/date-calculator", "destination": "/pt-br/calculadora-de-datas", "permanent": true },
+    { "source": "/pt-br/legal-age-calculator", "destination": "/pt-br/calculadora-maioridade-civil", "permanent": true },
+    { "source": "/pt-br/school-age-calculator", "destination": "/pt-br/calculadora-idade-escolar", "permanent": true },
+    { "source": "/:path+/", "destination": "/:path+", "permanent": true }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)\\.(png|jpg|jpeg|webp|avif|svg|ico|woff2)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ],
   "rewrites": [
     {
       "source": "/(.*)",

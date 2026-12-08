@@ -208,7 +208,7 @@ export default function AgeInDaysPage() {
             Counted in full days, that's:
           </p>
           <div className="text-lg font-bold text-calcGreen my-1">
-            7,240 days
+            7,605 days
           </div>
         </div>
 
@@ -236,7 +236,7 @@ export default function AgeInDaysPage() {
             <div className="p-3.5 rounded-lg bg-[#f8fafc] border border-slate-200 flex gap-3">
               <span className="w-6 h-6 rounded bg-calcNavy text-white text-xs font-bold flex items-center justify-center shrink-0">4</span>
               <div>
-                <strong className="text-calcNavy-dark">Result</strong> – 7,240 days lived so far
+                <strong className="text-calcNavy-dark">Result</strong> – 7,605 days lived so far
               </div>
             </div>
           </div>

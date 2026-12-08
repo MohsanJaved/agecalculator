@@ -43,16 +43,57 @@ for (const { pageId, langKey, slug } of pagesToPrerender) {
   const targetUrl = slug === '' ? `${SITE_URL}/` : `${SITE_URL}/${slug}`;
   const isRtl = langInfo.dir === 'rtl';
 
-  // 1. Title & Description
-  let title = `${t?.brand?.name || 'Age Calculator'} – Precision Calculation`;
-  let desc = `Calculate your exact age and birthday countdown online with ${SITE_URL}. Fast, accurate, and completely free.`;
+  // 1. Title & Description (Fix 7: <=60 chars, unique, no URL; Fix 8: 120-160 chars, unique)
+  const BRAND_SUFFIX = ' | Age Calculator Today';
+  const PAGE_FALLBACK_NAMES = {
+    home: 'Age Calculator Today',
+    'age-in-years': 'Age in Years Calculator',
+    'age-in-months': 'Age in Months Calculator',
+    'age-in-weeks': 'Age in Weeks Calculator',
+    'age-in-days': 'Age in Days Calculator',
+    'age-in-hours': 'Age in Hours Calculator',
+    'age-in-minutes': 'Age in Minutes Calculator',
+    'age-in-seconds': 'Age in Seconds Calculator',
+    'age-on-specific-date': 'Age on Specific Date',
+    'birthday-calculator': 'Birthday Calculator',
+    'baby-age-calculator': 'Baby Age Calculator',
+    'school-age-calculator': 'School Age Calculator',
+    'legal-age-calculator': 'Legal Age Calculator',
+    'leap-year-calculator': 'Leap Year Calculator',
+    'date-calculator': 'Date Difference Calculator',
+    'how-it-works': 'How Age Calculator Works',
+    'about-us': 'About Age Calculator Today',
+    'contact-us': 'Contact Age Calculator Today',
+    'privacy-policy': 'Privacy Policy',
+    terms: 'Terms of Service',
+    disclaimer: 'Disclaimer',
+  };
 
-  if (t?.pages?.[pageId]) {
-    if (t.pages[pageId].title) title = t.pages[pageId].title;
-    if (t.pages[pageId].description) desc = t.pages[pageId].description;
-  } else if (pageData.hero?.title) {
-    title = `${pageData.hero.title} | ${SITE_URL}`;
-    desc = pageData.hero.subtitle;
+  let rawTitle = t?.pages?.[pageId]?.title || '';
+  if (!rawTitle) {
+    const baseName = PAGE_FALLBACK_NAMES[pageId] || pageData.hero?.title || 'Age Calculator';
+    rawTitle = pageId === 'home' ? (pageData.hero?.title || 'Age Calculator Today – Exact Age') : `${baseName}${BRAND_SUFFIX}`;
+  }
+  rawTitle = rawTitle.replace(/\s*\|\s*https?:\/\/agecalculator\.today\/?/gi, BRAND_SUFFIX);
+  if (rawTitle.length > 60) {
+    const withoutSuffix = rawTitle.replace(/\s*\|\s*Age Calculator Today$/i, '');
+    if (withoutSuffix.length <= 37) {
+      rawTitle = `${withoutSuffix}${BRAND_SUFFIX}`;
+    } else {
+      rawTitle = withoutSuffix.slice(0, 57).replace(/\s+\S*$/, '') + '...';
+      if (rawTitle.length > 60) rawTitle = rawTitle.slice(0, 60);
+    }
+  }
+  const title = rawTitle;
+
+  let desc = t?.pages?.[pageId]?.description || pageData.hero?.subtitle || `Calculate your exact age for ${PAGE_FALLBACK_NAMES[pageId] || 'your date of birth'} online.`;
+  desc = desc.replace(/\s+/g, ' ').trim();
+  if (desc.length < 120) {
+    const pad = ` Enter your date of birth to get your ${PAGE_FALLBACK_NAMES[pageId] || 'exact age'} result instantly — free, private, no sign-up needed.`;
+    desc = (desc + pad).slice(0, 160).replace(/\s+\S*$/, '');
+  }
+  if (desc.length > 160) {
+    desc = desc.slice(0, 157).replace(/\s+\S*$/, '') + '...';
   }
 
   // 2. hreflang tags
@@ -77,9 +118,11 @@ for (const { pageId, langKey, slug } of pagesToPrerender) {
   // Replace Meta Description
   html = html.replace(/<meta name="description" content=".*?" \/>/i, `<meta name="description" content="${desc}" />`);
 
-  // Replace Open Graph metadata
+  // Replace Open Graph & Twitter metadata
   html = html.replace(/<meta property="og:title" content=".*?" \/>/i, `<meta property="og:title" content="${title}" />`);
   html = html.replace(/<meta property="og:description" content=".*?" \/>/i, `<meta property="og:description" content="${desc}" />`);
+  html = html.replace(/<meta name="twitter:title" content=".*?" \/>/i, `<meta name="twitter:title" content="${title}" />`);
+  html = html.replace(/<meta name="twitter:description" content=".*?" \/>/i, `<meta name="twitter:description" content="${desc}" />`);
 
   // Replace or inject Canonical & hreflangs
   html = html.replace(/<\/head>/i, `${canonicalHtml}${hreflangHtml}  </head>`);
@@ -120,12 +163,33 @@ for (const { pageId, langKey, slug } of pagesToPrerender) {
         <nav aria-label="Primary Navigation">
           <a href="${langInfo.pathPrefix || '/'}" style="font-weight: 800; font-size: 22px; color: #1e3a8a; text-decoration: none;">Age<span style="color: #2563eb;">Calculator</span></a>
           <div style="margin-top: 10px; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; font-size: 13px;">
-            <a href="${langInfo.pathPrefix || ''}/age-in-years" style="color: #475569; text-decoration: none;">Age in Years</a>
-            <a href="${langInfo.pathPrefix || ''}/age-in-months" style="color: #475569; text-decoration: none;">Age in Months</a>
-            <a href="${langInfo.pathPrefix || ''}/age-in-weeks" style="color: #475569; text-decoration: none;">Age in Weeks</a>
-            <a href="${langInfo.pathPrefix || ''}/age-in-days" style="color: #475569; text-decoration: none;">Age in Days</a>
-            <a href="${langInfo.pathPrefix || ''}/birthday-calculator" style="color: #475569; text-decoration: none;">Birthday Calculator</a>
-            <a href="${langInfo.pathPrefix || ''}/date-calculator" style="color: #475569; text-decoration: none;">Date Difference</a>
+            ${[
+              ['age-in-years', 'Age in Years'],
+              ['age-in-months', 'Age in Months'],
+              ['age-in-weeks', 'Age in Weeks'],
+              ['age-in-days', 'Age in Days'],
+              ['age-in-hours', 'Age in Hours'],
+              ['age-in-minutes', 'Age in Minutes'],
+              ['age-in-seconds', 'Age in Seconds'],
+              ['age-on-specific-date', 'Age on Date'],
+              ['birthday-calculator', 'Birthday Calculator'],
+              ['baby-age-calculator', 'Baby Age'],
+              ['school-age-calculator', 'School Age'],
+              ['legal-age-calculator', 'Legal Age'],
+              ['leap-year-calculator', 'Leap Year'],
+              ['date-calculator', 'Date Difference'],
+              ['how-it-works', 'How It Works'],
+              ['about-us', 'About Us'],
+              ['contact-us', 'Contact Us'],
+              ['privacy-policy', 'Privacy Policy'],
+              ['terms', 'Terms'],
+              ['disclaimer', 'Disclaimer'],
+            ]
+              .map(([pid, label]) => {
+                const href = PAGE_MAP[pid]?.slugs?.[langKey] || `${langInfo.pathPrefix || ''}/${pid}`;
+                return `<a href="${href}" style="color: #475569; text-decoration: none;">${label}</a>`;
+              })
+              .join('\n            ')}
           </div>
         </nav>
       </header>

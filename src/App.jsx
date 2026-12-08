@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation, Navigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
 import HomePage from './pages/HomePage.jsx';
@@ -102,6 +102,18 @@ function DynamicLocalizedRoute() {
 }
 
 export default function App() {
+  // Collect all distinct localized paths from PAGE_MAP
+  const localizedRoutes = [];
+  for (const [pageId, pageData] of Object.entries(PAGE_MAP)) {
+    const Component = COMPONENT_BY_ID[pageId] || HomePage;
+    for (const [langKey, slug] of Object.entries(pageData.slugs)) {
+      if (langKey !== 'en' && slug) {
+        localizedRoutes.push({ path: slug, element: <Component /> });
+        localizedRoutes.push({ path: `${slug}/`, element: <Component /> });
+      }
+    }
+  }
+
   return (
     <Router>
       <LanguageProvider>
@@ -221,13 +233,16 @@ export default function App() {
               <Route path="/hu" element={<HungarianAgeCalculatorPage />} />
               <Route path="/hu/" element={<HungarianAgeCalculatorPage />} />
 
-              {/* Dynamic Subfolder Fallback Routes for Language Homepages */}
+              {/* Explicit Localized Routes */}
+              {localizedRoutes.map((route, idx) => (
+                <Route key={idx} path={route.path} element={route.element} />
+              ))}
+
+              {/* Dynamic Subfolder Fallback Routes */}
               <Route path="/:lang" element={<DynamicLocalizedRoute />} />
               <Route path="/:lang/" element={<DynamicLocalizedRoute />} />
-
-              {/* Redirect removed localized sub-pages (e.g. /es/baby-age-calculator) to Home */}
-              <Route path="/:lang/:slug" element={<Navigate to="/" replace />} />
-              <Route path="/:lang/:slug/" element={<Navigate to="/" replace />} />
+              <Route path="/:lang/:slug" element={<DynamicLocalizedRoute />} />
+              <Route path="/:lang/:slug/" element={<DynamicLocalizedRoute />} />
 
               {/* 404 Catch-All Route */}
               <Route path="*" element={<NotFoundPage />} />
