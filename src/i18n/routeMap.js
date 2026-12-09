@@ -1,4 +1,5 @@
 import { LANGUAGES, DEFAULT_LANGUAGE, SITE_URL } from './config.js';
+import { FAMOUS_BIRTHDAY_MONTHS, getFamousBirthdaysPath } from './famousBirthdays.js';
 
 /**
  * Master Slug and Route Mapping Table
@@ -287,10 +288,32 @@ export const PAGE_MAP = {
   }
 };
 
-// Populate all 27 fallback languages for every non-home page so all 693 URLs
-// are first-class citizens in PAGE_MAP, sitemap.xml, hreflang, and prerender.
+for (const month of FAMOUS_BIRTHDAY_MONTHS) {
+  const id = `famous-birthdays-${month.slug}`;
+  PAGE_MAP[id] = {
+    id,
+    component: 'FamousBirthdaysPage',
+    englishOnly: true,
+    slugs: { en: getFamousBirthdaysPath(month) }
+  };
+
+  for (let day = 1; day <= new Date(Date.UTC(2024, month.number, 0)).getUTCDate(); day += 1) {
+    const datePageId = `famous-birthday-${month.slug}-${day}`;
+    PAGE_MAP[datePageId] = {
+      id: datePageId,
+      component: 'FamousBirthdaysPage',
+      englishOnly: true,
+      birthdayMonth: month,
+      birthdayDay: day,
+      slugs: { en: `${getFamousBirthdaysPath(month)}/${day}` }
+    };
+  }
+}
+
+// Populate fallback-language routes for translated pages. Month birthday pages
+// are English-only until localized content is available.
 for (const [pageId, pageData] of Object.entries(PAGE_MAP)) {
-  if (pageId === 'home') continue;
+  if (pageId === 'home' || pageData.englishOnly) continue;
   for (const langKey of Object.keys(LANGUAGES)) {
     if (!pageData.slugs[langKey]) {
       pageData.slugs[langKey] = `/${langKey}/${pageId}`;
@@ -363,6 +386,7 @@ export function resolvePageId(pathname = '/') {
 export function getEquivalentPath(pathname = '/', targetLang = 'en') {
   const pageId = resolvePageId(pathname);
   const page = PAGE_MAP[pageId];
+  if (page?.englishOnly) return page.slugs.en;
   if (page && page.slugs && page.slugs[targetLang]) {
     return page.slugs[targetLang];
   }
@@ -384,6 +408,14 @@ export function getAllHreflangLinks(pathname = '/') {
   const page = PAGE_MAP[pageId] || PAGE_MAP.home;
 
   const links = [];
+
+  if (page.englishOnly) {
+    const englishUrl = `${SITE_URL}${page.slugs.en}`;
+    return [
+      { hreflang: LANGUAGES.en.hreflang, href: englishUrl },
+      { hreflang: 'x-default', href: englishUrl }
+    ];
+  }
 
   // Reciprocal links for every supported language
   for (const [langKey, langInfo] of Object.entries(LANGUAGES)) {

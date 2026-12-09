@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { FAMOUS_BIRTHDAY_MONTHS, getFamousBirthdaysPath } from '../../i18n/famousBirthdays.js';
 
 const CALCULATOR_LINKS = [
   { to: '/', label: 'Age Calculator (Home)' },
@@ -27,6 +28,11 @@ const UTILITY_LINKS = [
   { to: '/terms', label: 'Terms of Service' },
   { to: '/disclaimer', label: 'Disclaimer' },
 ];
+
+const FAMOUS_BIRTHDAY_LINKS = FAMOUS_BIRTHDAY_MONTHS.map((month) => ({
+  to: getFamousBirthdaysPath(month),
+  label: `Famous Birthdays in ${month.name}`,
+}));
 
 const LANGUAGE_LINKS = [
   { to: '/es', label: 'Español (Spanish)' },
@@ -102,6 +108,7 @@ export default function SitemapPage() {
       </div>
 
       <LinkSection title="Age & Date Calculators" links={CALCULATOR_LINKS} />
+      <LinkSection title="Famous Birthdays by Month" links={FAMOUS_BIRTHDAY_LINKS} />
       <LinkSection title="Information & Legal" links={UTILITY_LINKS} />
       <LinkSection title="Language Editions (32 Languages)" links={LANGUAGE_LINKS} />
     </div>

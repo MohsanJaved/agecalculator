@@ -80,7 +80,10 @@ xml += `        xmlns:xhtml="http://www.w3.org/1999/xhtml">\n\n`;
 for (const [pageId, pageData] of Object.entries(PAGE_MAP)) {
   // All language versions of this page
   const hreflangCluster = [];
-  for (const [langKey, langInfo] of Object.entries(LANGUAGES)) {
+  const pageLanguages = pageData.englishOnly
+    ? [['en', LANGUAGES.en]]
+    : Object.entries(LANGUAGES);
+  for (const [langKey, langInfo] of pageLanguages) {
     const slug = pageData.slugs[langKey] || (langInfo.pathPrefix ? `${langInfo.pathPrefix}${pageData.slugs.en === '/' ? '' : pageData.slugs.en}` : pageData.slugs.en);
     const loc = slug === '/' ? `${SITE_URL}/` : `${SITE_URL}${slug}`;
     hreflangCluster.push({
@@ -97,7 +100,7 @@ for (const [pageId, pageData] of Object.entries(PAGE_MAP)) {
   });
 
   // Write URL entry for each language of this page
-  for (const [langKey, langInfo] of Object.entries(LANGUAGES)) {
+  for (const [langKey, langInfo] of pageLanguages) {
     const slug = pageData.slugs[langKey] || (langInfo.pathPrefix ? `${langInfo.pathPrefix}${pageData.slugs.en === '/' ? '' : pageData.slugs.en}` : pageData.slugs.en);
     const loc = slug === '/' ? `${SITE_URL}/` : `${SITE_URL}${slug}`;
     const priority = pageId === 'home' ? (langKey === 'en' ? '1.0' : '0.9') : '0.8';

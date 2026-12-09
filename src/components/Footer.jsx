@@ -53,6 +53,7 @@ export default function Footer() {
     { name: 'Privacy Policy', path: '/privacy-policy' },
     { name: 'Terms & Conditions', path: '/terms' },
     { name: 'Disclaimer', path: '/disclaimer' },
+    { name: 'Sitemap', path: '/sitemap' },
   ];
 
   return (

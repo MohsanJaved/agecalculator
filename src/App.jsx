@@ -17,6 +17,8 @@ import SchoolAgeCalculatorPage from './pages/SchoolAgeCalculatorPage.jsx';
 import LegalAgeCalculatorPage from './pages/LegalAgeCalculatorPage.jsx';
 import LeapYearCalculatorPage from './pages/LeapYearCalculatorPage.jsx';
 import DateCalculatorPage from './pages/DateCalculatorPage.jsx';
+import FamousBirthdaysPage from './pages/FamousBirthdaysPage.jsx';
+import { FAMOUS_BIRTHDAY_MONTHS } from './i18n/famousBirthdays.js';
 import AboutUsPage from './pages/utilities/AboutUsPage.jsx';
 import ContactUsPage from './pages/utilities/ContactUsPage.jsx';
 import PrivacyPolicyPage from './pages/utilities/PrivacyPolicyPage.jsx';
@@ -82,6 +84,10 @@ const COMPONENT_BY_ID = {
   'legal-age-calculator': LegalAgeCalculatorPage,
   'leap-year-calculator': LeapYearCalculatorPage,
   'date-calculator': DateCalculatorPage,
+  ...Object.fromEntries(FAMOUS_BIRTHDAY_MONTHS.map(({ slug }) => [
+    `famous-birthdays-${slug}`,
+    FamousBirthdaysPage
+  ])),
   'about-us': AboutUsPage,
   'contact-us': ContactUsPage,
   'privacy-policy': PrivacyPolicyPage,
@@ -152,6 +158,8 @@ export default function App() {
               <Route path="/leap-year-calculator/" element={<LeapYearCalculatorPage />} />
               <Route path="/date-calculator" element={<DateCalculatorPage />} />
               <Route path="/date-calculator/" element={<DateCalculatorPage />} />
+              <Route path="/famous-birthdays/:month/:day" element={<FamousBirthdaysPage />} />
+              <Route path="/famous-birthdays/:month" element={<FamousBirthdaysPage />} />
               <Route path="/about-us" element={<AboutUsPage />} />
               <Route path="/about-us/" element={<AboutUsPage />} />
               <Route path="/contact-us" element={<ContactUsPage />} />
