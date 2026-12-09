@@ -1,9 +1,13 @@
 import januaryBirthdayRecords from '../data/januaryBirthdayRecords.js';
 import februaryBirthdayRecords from '../data/februaryBirthdayRecords.js';
+import marchBirthdayRecords from '../data/marchBirthdayRecords.js';
+import aprilBirthdayRecords from '../data/aprilBirthdayRecords.js';
 
 const PUBLIC_BIRTHDAY_RECORDS = {
   january: januaryBirthdayRecords,
   february: februaryBirthdayRecords,
+  march: marchBirthdayRecords,
+  april: aprilBirthdayRecords,
 };
 
 export const FAMOUS_BIRTHDAY_MONTHS = [
@@ -34,20 +38,6 @@ export function getFamousBirthdayDayPath(month, day) {
 }
 
 export const FAMOUS_BIRTHDAY_ENTRIES = [
-  {
-    month: 'march',
-    day: 14,
-    people: [
-      { name: 'Albert Einstein', field: 'Theoretical physicist', birthYear: 1879, deathYear: 1955 },
-    ],
-  },
-  {
-    month: 'april',
-    day: 15,
-    people: [
-      { name: 'Emma Watson', field: 'Actor and activist', birthYear: 1990 },
-    ],
-  },
   {
     month: 'may',
     day: 14,
